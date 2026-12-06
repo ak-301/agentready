@@ -1,0 +1,24 @@
+# Stage 20 — local/staging compose (no Kubernetes)
+services:
+  gateway:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - AGENTREADY_ENV=staging
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  demo-business:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    command: ["demo-business-site"]
+    ports:
+      - "8080:8080"
+    environment:
+      - DEMO_SITE_HOST=0.0.0.0

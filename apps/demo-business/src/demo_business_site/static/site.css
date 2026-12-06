@@ -1,0 +1,128 @@
+:root {
+  --ink: #14201a;
+  --moss: #1f6b4a;
+  --moss-deep: #0f3d2c;
+  --sand: #e7efe8;
+  --mist: #f3f7f4;
+  --line: rgba(20, 32, 26, 0.12);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #d8ebe0 0%, transparent 55%),
+    linear-gradient(180deg, var(--mist), #ffffff 42%, var(--sand));
+  min-height: 100vh;
+}
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+}
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; z-index: 10; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 6vw; position: relative; z-index: 2;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem; font-weight: 700; color: var(--ink);
+  text-decoration: none; letter-spacing: -0.02em;
+}
+nav a {
+  margin-left: 1.25rem; color: var(--ink); text-decoration: none; font-weight: 600;
+}
+nav a:hover { color: var(--moss); }
+
+.hero {
+  min-height: calc(100vh - 5rem);
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0;
+  align-items: stretch;
+  animation: rise 700ms ease-out both;
+}
+.hero-copy {
+  padding: 8vh 6vw 10vh;
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 36rem;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700; margin: 0 0 0.75rem; letter-spacing: -0.03em;
+  line-height: 0.95; color: var(--moss-deep);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 500; margin: 0 0 0.85rem; line-height: 1.15;
+}
+.lede { font-size: 1.1rem; line-height: 1.5; max-width: 32rem; opacity: 0.9; }
+.cta { display: flex; gap: 0.75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+
+.hero-visual {
+  background:
+    linear-gradient(145deg, rgba(15, 61, 44, 0.2), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath fill='%231f6b4a' fill-opacity='0.08' d='M0 80h160v2H0zM80 0v160h2V0z'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #cfe5d8 0%, #b7d4c4 45%, #6f9f86 100%);
+  animation: wash 8s ease-in-out infinite alternate;
+}
+
+.section { padding: 4rem 6vw 6rem; animation: rise 500ms ease-out both; }
+.section.narrow { max-width: 34rem; }
+.section h1 {
+  font-family: var(--font-display); font-size: 2.4rem; margin: 0 0 0.5rem;
+}
+
+.service-list { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.service {
+  padding: 1.25rem 0; border-top: 1px solid var(--line);
+}
+.service h2 { font-family: var(--font-display); margin: 0 0 0.35rem; }
+.meta { opacity: 0.7; font-size: 0.95rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.35rem; padding: 0.7rem 1.15rem; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  font: inherit; transition: transform 160ms ease, background 160ms ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--moss); color: #fff; }
+.btn.primary:hover { background: var(--moss-deep); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.book-form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.book-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+.book-form input, .book-form select {
+  font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 0.35rem; background: #fff;
+}
+
+.flash {
+  margin: 0 6vw; padding: 0.75rem 1rem; background: #ffe8e2; border-left: 4px solid #b33;
+}
+.success code { font-size: 0.95rem; }
+.foot {
+  padding: 2rem 6vw 3rem; font-size: 0.9rem; opacity: 0.7; border-top: 1px solid var(--line);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wash {
+  from { filter: saturate(1); }
+  to { filter: saturate(1.15) brightness(1.03); }
+}
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-visual { min-height: 42vw; order: -1; }
+  .hero-copy { padding-top: 2.5rem; }
+}

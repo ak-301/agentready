@@ -1,0 +1,73 @@
+# Dependencies & envs
+.env
+.env.*
+!.env.example
+!.env*.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.keystore
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+node_modules/
+dist/
+build/
+.next/
+coverage/
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+*.log
+tmp/
+.temp/
+
+# Secrets / local credentials
+credentials.json
+service-account*.json
+*secret*.json
+*.secrets
+.secrets/
+.aws/
+.azure/
+.gcloud/
+kubeconfig
+*.tfvars
+terraform.tfvars
+
+# Local dumps that may contain tokens
+*.dump
+*.sql.gz
+
+# OS
+Thumbs.db
+
+# Terraform (later)
+.terraform/
+*.tfstate*
+
+# Public release staging (temporary; never confuse with SoT)
+.public-release-staging/
+
+# Stage 15 research experiment payloads (may contain sensitive metadata if misconfigured)
+# Keep README / .gitkeep trackable; ignore raw JSON/logs under experiments.
+research/experiments/**
+!research/experiments/README.md
+!research/experiments/.gitkeep
+research/ux_regression/**
+!research/ux_regression/.gitkeep
+research/performance/**
+!research/performance/.gitkeep
+
+.github/workflows/
